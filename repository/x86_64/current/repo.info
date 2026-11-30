@@ -1,0 +1,7 @@
+name Umami
+vendor "Sikosis"
+summary "Applications published through Umami"
+priority 1
+baseurl https://raw.githubusercontent.com/sikosis/umami-pantry/main/repository/x86_64/current
+identifier tag:sikosis.com,2026:repositories/umami/r1beta6/x86_64
+architecture x86_64
