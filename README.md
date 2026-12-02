@@ -1,47 +1,28 @@
-# umami-pantry
+# Umami Pantry
 
-Binary release pantry for Haiku packages distributed through [umami](https://github.com/sikosis/umami) when their source is not hosted online.
+Umami Pantry is a native Haiku package repository for x86_64. Browse and install its apps with HaikuDepot.
 
-The Pantry is a release warehouse, not a source repository. Do not commit `.hpkg` files to Git history; attach them to GitHub Releases.
+## Add Pantry to Haiku
 
-## Publishing a package
+1. Open **Repositories** in Haiku's preferences.
+2. Add this URL and make sure the **Umami** repository is enabled:
 
-Use one published release for each product version:
+   ```text
+   https://raw.githubusercontent.com/sikosis/umami-pantry/main/repository/x86_64/current
+   ```
 
-1. Tag the release as `v<version>-<id>`, for example `v1.0-getback`.
-2. Attach the Haiku package using `<package>-<version>-<revision>-<architecture>.hpkg`.
-3. Optionally attach `<asset>.sha256` beside it.
-4. Publish a new release for every update. Do not replace an asset on an existing release.
+3. Open **HaikuDepot** and search for the app you want. If HaikuDepot is already open, choose **HaikuDepot → Refresh repositories**.
 
-Example:
+[Browse the packages currently in Pantry](repository/x86_64/current/packages).
 
-```text
-Release tag: v1.0-getback
-getback-1.0.0-1-x86_64.hpkg
-getback-1.0.0-1-x86_64.hpkg.sha256
+## Publish a package
+
+Maintainers with write access to this repository can publish from Haiku using the [Umami CLI](https://github.com/sikosis/umami):
+
+```sh
+umami publish /path/to/myapp-1.0-1-x86_64.hpkg
 ```
 
-The package's internal name, version and architecture must agree with its filename and Cookbook recipe. Umami verifies the downloaded package metadata with Haiku's `package list -i` before installation.
+The HPKG's filename must match its embedded name, version, and architecture. Its embedded vendor must match Pantry's `Sikosis` vendor. Umami validates the package, rebuilds and checks the repository index, then asks before pushing to `main`. Use a new package version or revision for updates.
 
-## Cookbook recipe
-
-Metadata belongs in [umami-cookbook](https://github.com/sikosis/umami-cookbook). A Pantry-backed recipe uses the shared repository and a product-specific tag pattern:
-
-```json
-{
-  "version": 1,
-  "app": {
-    "id": "getback",
-    "name": "GetBack",
-    "description": "GetBack for Haiku.",
-    "provider": "github",
-    "repo": "sikosis/umami-pantry",
-    "release_tag_pattern": "^v[0-9].*-getback$",
-    "asset_pattern": "^getback-.*-{arch}\\.hpkg$",
-    "package_name": "getback",
-    "channel": "stable"
-  }
-}
-```
-
-The tag pattern prevents umami from confusing another Pantry product's latest release with this one. Recipes without `release_tag_pattern` continue to use the latest release from their own repository.
+The live feed contains `repo.info`, `repo`, `repo.sha256`, and the `packages/` directory under [`repository/x86_64/current`](repository/x86_64/current).
